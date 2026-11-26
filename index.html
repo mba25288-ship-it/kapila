@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapila | Kala Namak Rice in Five Variants</title>
+<meta name="description" content="Kapila is a concept brand for GI-tagged Kala Namak rice from eastern Uttar Pradesh, in five variants: Classic, Royal, Brown, Organic and Instant. Recipes, facts and sample requests.">
+<meta name="keywords" content="Kala Namak rice, Kalanamak rice, brown Kala Namak rice, organic Kala Namak rice, GI tag rice Uttar Pradesh, Siddharthnagar ODOP, buy Kala Namak rice">
+<meta property="og:title" content="Kapila | Kala Namak rice, five ways">
+<meta property="og:description" content="Classic, Royal, Brown, Organic and Instant Kala Namak rice from the GI districts of eastern Uttar Pradesh.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kapila.isroot.in/">
+<meta property="og:url" content="https://kapila.isroot.in/">
+<meta name="theme-color" content="#CDB58C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1712'/%3E%3Cpath d='M32 7C45 18 47 44 32 58C17 44 19 18 32 7Z' fill='%23EFE7D8'/%3E%3Cpath d='M32 16V50' stroke='%231C1712' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- Analytics: paste the Google Analytics (GA4) tag here once the site is hosted. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="p-classic.webp">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/environments/RoomEnvironment.js":"./RoomEnvironment.js"}}</script>
+<style>
+html,body{background:#EFE7D8}
+:root{
+  --ink:#1C1712;--cream:#EFE7D8;--cream2:#E6DBC7;--dark:#17130F;--mute:#6F6455;--line:rgba(28,23,18,.14);
+  --flav:#CDB58C;--rv:transparent;--u:1px;--n:1px;--w:calc(100vw/1440);
+  --disp:"Archivo Black",system-ui,sans-serif;--ui:"Inter",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;--deva:"Tiro Devanagari Hindi",serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{color:var(--ink);font:400 16px/1.6 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+body.dragging{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+::selection{background:var(--ink);color:var(--cream)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:-999px;top:10px;z-index:200;background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:99px}
+.skip:focus{left:10px}
+.disp{font-family:var(--disp);text-transform:uppercase;letter-spacing:-.01em;line-height:.92;font-weight:400}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#gl{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2;pointer-events:none}
+
+/* ---------- INTRO ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:var(--cream);display:grid;place-items:center;transition:opacity .5s ease,visibility .5s}
+#intro.gone{opacity:0;visibility:hidden}
+.stamp{display:flex;flex-direction:column;align-items:center;gap:calc(26*var(--u));opacity:0;transform:scale(.72)}
+.stamp.pop{animation:pop .42s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.72)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+.stamp svg{fill:var(--ink)}
+.stamp .m{height:max(110px,calc(170*var(--u)));width:auto}
+.stamp .w{height:max(44px,calc(64*var(--u)));width:auto}
+.stamp p{font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+#skipIntro{position:absolute;top:24px;right:24px;height:38px;padding:0 18px;border-radius:99px;background:rgba(28,23,18,.06);font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(88*var(--n));display:flex;align-items:center;justify-content:space-between;padding:0 calc(36*var(--n));color:var(--ink);transform:translateY(-110%);transition:color .4s}
+.nav.in{transform:none;transition:transform .9s cubic-bezier(.22,.9,.24,1),color .4s}
+.brand{display:flex;align-items:center;gap:calc(9*var(--n))}
+.brand svg{fill:currentColor}
+.brand .m{height:calc(40*var(--n));width:auto}
+.brand .w{height:calc(22*var(--n));width:auto;margin-top:calc(5*var(--n))}
+.pill{position:absolute;left:50%;transform:translateX(-50%);display:flex;padding:5px;border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s,box-shadow .4s}
+.pill a{position:relative;z-index:1;font:500 calc(14.5*var(--n))/1 var(--ui);padding:calc(11*var(--n)) calc(17*var(--n));border-radius:99px;white-space:nowrap}
+.pill a.on{font-weight:700}
+.pill .hl{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;background:#fff;transition:left .5s var(--ease),width .5s var(--ease),background .4s}
+.nav.light .pill{background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1.5px rgba(28,23,18,.14)}
+.nav.dark{color:var(--cream)}
+.nav.dark .pill{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(239,231,216,.25)}
+.nav.dark .pill .hl{background:rgba(239,231,216,.16)}
+.right{display:flex;gap:calc(10*var(--n));align-items:center}
+.boxchip{position:relative;height:calc(40*var(--n));min-height:36px;padding:0 calc(14*var(--n));border-radius:99px;box-shadow:inset 0 0 0 1.5px currentColor;display:flex;align-items:center;gap:8px;font:600 calc(14*var(--n))/1 var(--ui)}
+.boxchip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--ink);color:var(--cream);font:500 10.5px/19px var(--mono);text-align:center;transform:scale(0)}
+.badge.on{transform:scale(1)}
+.badge.bump{animation:bump .35s ease-out}
+@keyframes bump{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.nav.dark .badge{background:var(--cream);color:var(--ink)}
+.cta{height:calc(40*var(--n));min-height:36px;padding:0 calc(18*var(--n));border-radius:99px;background:var(--ink);color:var(--cream);display:flex;align-items:center;font:600 calc(14*var(--n))/1 var(--ui);white-space:nowrap;transition:background .4s,color .4s}
+.nav.dark .cta{background:var(--cream);color:var(--ink)}
+.cta .s{display:none}
+
+/* ---------- HERO ---------- */
+#variants{position:relative;height:100vh;height:100svh;min-height:300px;overflow:hidden;background:var(--flav)}
+.reveal{position:absolute;inset:0;background:var(--rv)}
+.rings{position:absolute;left:50%;top:41%;width:calc(2200*var(--u));height:calc(2200*var(--u));transform:translate(-50%,-50%);
+  background:repeating-radial-gradient(circle,rgba(255,255,255,.16) 0,rgba(255,255,255,.03) calc(40*var(--u)),rgba(255,255,255,.16) calc(80*var(--u)));
+  -webkit-mask-image:radial-gradient(circle,#000 0 22%,rgba(0,0,0,.55) 34%,transparent 52%);mask-image:radial-gradient(circle,#000 0 22%,rgba(0,0,0,.55) 34%,transparent 52%);opacity:0}
+.bits{position:absolute;inset:0;pointer-events:none}
+.bit{position:absolute;opacity:0;filter:blur(1.2px)}
+.bit img{width:100%;height:auto}
+.arc{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+.arc.hov{cursor:pointer}
+.hfx{position:absolute;inset:0;pointer-events:none}
+#title{position:absolute;left:0;right:0;top:calc(50% + 268*var(--u));text-align:center;font-size:calc(96*var(--u));z-index:3;pointer-events:none;color:var(--ink)}
+#title .wd{display:inline-block;white-space:nowrap}
+#title .ch{display:inline-block;will-change:transform,opacity}
+#sub{position:absolute;left:0;right:0;top:calc(50% + 268*var(--u) + 1.05*96*var(--u));text-align:center;font:500 max(11px,calc(13*var(--u))) var(--mono);letter-spacing:.14em;text-transform:uppercase;z-index:3;color:rgba(28,23,18,.75)}
+#count{position:absolute;right:calc(50% - 720*var(--u) + 30*var(--u));top:calc(50% + 205*var(--u));font:400 calc(200*var(--u))/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.9);z-index:1;opacity:0}
+#next{position:absolute;left:50%;top:calc(50% + 196*var(--u));width:max(46px,calc(54*var(--u)));height:max(46px,calc(54*var(--u)));transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(40,28,10,.14);display:grid;place-items:center;z-index:3;opacity:0;transition:transform .25s var(--ease)}
+#next:hover{transform:translate(-50%,-50%) scale(1.08)}
+#next:active{transform:translate(-50%,-50%) scale(.94)}
+#next svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+#next:hover svg{transform:translateX(2px)}
+#auto{position:absolute;right:calc(50% - 720*var(--u) + 40*var(--u));top:calc(50% + 160*var(--u));display:flex;align-items:center;gap:10px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;z-index:3;opacity:0;padding:6px 0}
+#auto i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.3px #fff;display:grid;place-items:center}
+#auto svg{width:10px;height:10px;fill:#fff}
+#auto .pl{display:none}
+#auto[aria-pressed="false"] .pa{display:none}
+#auto[aria-pressed="false"] .pl{display:block}
+.heroFallback{position:absolute;left:50%;top:calc(50% - 78*var(--u));height:calc(430*var(--u));transform:translate(-50%,-50%);filter:drop-shadow(0 30px 30px rgba(20,12,4,.3))}
+html.gl .heroFallback{display:none}
+
+/* ---------- INSIDE ---------- */
+#inside{position:relative;height:500vh;background:var(--flav)}
+.inDark{position:absolute;inset:0;background:#120D08;opacity:0;pointer-events:none}
+.pinB,.pinF{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pinF{margin-top:-100vh;margin-top:-100svh;z-index:3;pointer-events:none}
+.frame{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform-origin:50% 50%}
+.inNum{position:absolute;left:520px;top:220px;width:640px;text-align:center;font:400 430px/1 var(--disp);color:transparent;-webkit-text-stroke:1.6px rgba(255,255,255,.85)}
+#inBar{position:absolute;left:600px;top:120px;width:440px;height:678px}
+.inHead{position:absolute;left:56px;top:290px;width:560px;font-size:62px;color:var(--ink)}
+.inHead .lg{font-size:.72em}
+.inIcons{position:absolute;left:1290px;top:300px;display:grid;grid-template-columns:66px 66px;gap:6px;pointer-events:auto}
+.inIcons button{width:66px;height:66px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9);display:grid;place-items:center;transition:background .3s}
+.inIcons button svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.inIcons button.on{background:var(--cream)}
+.inIcons button.on svg{stroke:var(--ink)}
+.inCap{position:absolute;right:46px;top:470px;width:300px;text-align:right;font:500 14px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.95)}
+.inSrc{position:absolute;right:46px;top:560px;width:300px;text-align:right;font:400 11.5px/1.45 var(--ui);color:rgba(255,255,255,.8)}
+.inSrc a{text-decoration:underline;pointer-events:auto}
+.fade{transition:none}
+.storm{position:absolute;inset:0;pointer-events:none}
+.storm img{position:absolute;left:0;top:0;width:100px;height:auto;opacity:0;will-change:transform,opacity}
+
+/* ---------- RANGE (shop) ---------- */
+#range{background:var(--cream);padding:calc(100*var(--w)) calc(40*var(--w)) calc(90*var(--w));position:relative}
+.rhead{position:relative}
+.big{font-size:calc(94*var(--w));line-height:.86}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}
+.ln>span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.inview .ln>span{transform:none}
+.inview .ln:nth-child(2)>span{transition-delay:.08s}
+.inview .ln:nth-child(3)>span{transition-delay:.16s}
+.rcap{position:absolute;right:0;top:calc(30*var(--w));width:calc(330*var(--w));font:400 calc(15.5*var(--w))/1.45 var(--mono);opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rup{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.inview .rcap,.inview .rup{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(18*var(--w));margin-top:calc(40*var(--w));perspective:1200px}
+.card{position:relative;height:calc(470*var(--w));border-radius:calc(22*var(--w));background:var(--c);transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;opacity:0;translate:0 30px;cursor:pointer}
+.inview .card{opacity:1;translate:0 0;transition:transform .5s var(--ease),box-shadow .5s,opacity 1s var(--ease),translate 1s var(--ease)}
+.card .nm{position:absolute;left:0;right:0;top:calc(24*var(--w));text-align:center;font:400 calc(30*var(--w))/1 var(--disp);text-transform:uppercase;color:var(--ci,#FBF7F2)}
+.card .pk{position:absolute;left:50%;top:calc(76*var(--w));width:calc(176*var(--w));margin-left:calc(-88*var(--w));transform:translateZ(30px);filter:drop-shadow(0 calc(12*var(--w)) calc(14*var(--w)) rgba(30,20,8,.3))}
+.card .pk img{width:100%;height:auto}
+.gl .card.live .pk{visibility:hidden}
+.card .usp{position:absolute;left:calc(18*var(--w));right:calc(70*var(--w));bottom:calc(20*var(--w));font:500 calc(13*var(--w))/1.35 var(--ui);color:var(--ci,#FBF7F2)}
+.card .usp b{display:block;font:500 calc(11*var(--w))/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:4px}
+.card .add{position:absolute;right:calc(16*var(--w));bottom:calc(16*var(--w));width:calc(44*var(--w));height:calc(44*var(--w));min-width:36px;min-height:36px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px #fff;display:grid;place-items:center;transform:translateZ(40px);transition:transform .25s var(--ease)}
+.card .add:hover{transform:translateZ(40px) scale(1.1)}
+.card .add svg{width:16px;height:16px;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.card.press{scale:.97}
+.rnote{margin-top:calc(18*var(--w));font:400 13px/1.5 var(--ui);color:var(--mute)}
+
+/* ---------- KITCHEN BALLET ---------- */
+#kitchen{position:relative;height:420vh;background:#EBC7A8;transition:none}
+#kitchen .pinB{background:inherit}
+.kglow{position:absolute;left:50%;top:52%;width:1100px;height:1100px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,0) 60%)}
+.kname{position:absolute;left:0;right:0;top:70px;text-align:center;font:400 250px/1 var(--disp);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.6px rgba(255,255,255,.9);white-space:nowrap}
+.kitem{position:absolute;left:0;top:0;will-change:transform,opacity}
+.kitem img{width:100%;height:auto}
+.klab{position:absolute;left:0;top:0;font:500 13px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px;opacity:0;will-change:opacity,transform}
+.klab i{display:block;width:42px;height:1.5px;background:var(--ink)}
+.klab.r{flex-direction:row-reverse}
+.ktw,.kdish{position:absolute;left:0;top:0;will-change:transform,opacity;opacity:0}
+.ktw img,.kdish img{width:100%;height:auto}
+.kcap{position:absolute;left:56px;bottom:60px;width:380px}
+.kcap .st{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.kcap h3{font:400 64px/.92 var(--disp);text-transform:uppercase;margin:10px 0 12px}
+.kcap p{font:400 15px/1.5 var(--ui);max-width:330px}
+.kcap a{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font:600 14px var(--ui);padding:12px 18px;border-radius:99px;background:var(--ink);color:var(--cream);pointer-events:auto}
+.kdots{position:absolute;right:56px;top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.kdots i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .3s}
+.kdots i.on{background:var(--ink)}
+.khint{position:absolute;right:56px;bottom:60px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+
+/* ---------- RECIPES ---------- */
+#recipes{background:var(--cream);padding:calc(110*var(--w)) calc(50*var(--w)) calc(110*var(--w))}
+.secHead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.secHead p{max-width:28rem;font:400 15px/1.5 var(--mono);text-transform:none;letter-spacing:0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:calc(40*var(--w))}
+.tabs button{font:600 15px/1 var(--ui);padding:14px 20px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .3s,color .3s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+.rpane{display:none;grid-template-columns:.9fr 1.1fr;gap:calc(60*var(--w));margin-top:28px;align-items:start}
+.rpane.on{display:grid;animation:fadeup .6s var(--ease)}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+.rart{border-radius:26px;background:var(--c);aspect-ratio:1/1;display:grid;place-items:center;padding:8%}
+.rart img{width:92%;height:auto;filter:drop-shadow(0 26px 30px rgba(40,20,0,.28))}
+.rpane h3{font:400 clamp(40px,4vw,60px)/.92 var(--disp);text-transform:uppercase}
+.rpane h3 span{display:block;font:400 .5em/1.2 var(--deva);text-transform:none;color:var(--mute);margin-top:10px}
+.rmeta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.rmeta span{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border-radius:99px;background:rgba(28,23,18,.07)}
+.rcols{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px}
+.rcols h4{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.rcols ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.rcols ul li{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.rcols ol{list-style:none;counter-reset:s;display:grid;gap:13px;font-size:15px}
+.rcols ol li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px}
+.rcols ol li::before{content:counter(s,decimal-leading-zero);font:500 13px/1.7 var(--mono)}
+.tip{margin-top:20px;font-size:14.5px;padding:14px 16px;border-radius:14px;background:var(--cream2)}
+
+/* ---------- BOX BUILDER ---------- */
+#box{position:relative;background:var(--dark);color:var(--cream);min-height:100vh;overflow:hidden;padding:max(calc(96*var(--w)),calc((100vh - 560*var(--w))/2)) calc(50*var(--w)) calc(100*var(--w))}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--w));align-items:center}
+.bhead{font-size:calc(70*var(--w));line-height:.93}
+.three{display:inline-grid;place-items:center;width:calc(74*var(--w));height:calc(72*var(--w));border-radius:calc(14*var(--w));background:var(--cream);color:var(--dark);font-size:.86em;vertical-align:top}
+.bcopy{margin-top:22px;max-width:30rem;font:400 15px/1.55 var(--ui);color:#CFC4B2}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(16*var(--w));margin-top:calc(34*var(--w))}
+.th{display:grid;justify-items:center;gap:8px;position:relative}
+.th .sq{width:100%;aspect-ratio:1/1;border-radius:16px;background:var(--c);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.th:hover .sq{transform:translateY(-4px)}
+.th .sq img{height:78%;width:auto}
+.th span{font:800 11px var(--ui);letter-spacing:.06em;text-transform:uppercase}
+.th em{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;border-radius:99px;background:var(--cream);color:var(--dark);font:500 11px/24px var(--mono);font-style:normal;text-align:center;transform:scale(0);transition:transform .3s var(--ease)}
+.th em.on{transform:scale(1)}
+#buy{margin-top:calc(30*var(--w));height:max(48px,calc(56*var(--w)));padding:0 26px;border-radius:99px;background:var(--cream);color:var(--dark);font:700 max(14px,calc(16*var(--w))) var(--ui);display:inline-flex;align-items:center;gap:14px;transition:opacity .3s,background .3s}
+#buy:disabled{opacity:.38;cursor:not-allowed}
+#buy.done{background:#9DB08A;opacity:1}
+#buy small{font:500 12px var(--mono);opacity:.7;letter-spacing:.08em;text-transform:uppercase}
+.glow{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:center}
+.glow::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--g) 0,color-mix(in srgb,var(--g) 45%,transparent) 32%,transparent 68%);animation:none}
+.glow.pulse::before{animation:gpulse .6s ease-out}
+@keyframes gpulse{from{opacity:.55}to{opacity:1}}
+.slot{position:absolute;width:28%;height:40%;transform:translate(-50%,-50%);display:grid;place-items:center}
+.slot img{position:absolute;left:19%;top:16%;width:62%;height:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.45));animation:rise .55s var(--ease)}
+@keyframes rise{from{translate:0 -30px;scale:.8;opacity:0}}
+.slot button{width:46px;height:46px;border-radius:50%;background:var(--dark);box-shadow:inset 0 0 0 2px var(--cream);display:grid;place-items:center;transition:transform .45s var(--ease);position:relative;z-index:2}
+.slot button svg{width:14px;height:14px;stroke:var(--cream);stroke-width:2;stroke-linecap:round}
+.slot.full button{transform:translateY(calc(-1 * min(120px, 22vw))) scale(.85)}
+.slot:not(.full) button{cursor:default}
+.slot:not(.full) button svg{transform:rotate(45deg)}
+
+/* ---------- FACTS / FAQ / ROADMAP ---------- */
+#facts{background:var(--cream);padding:calc(110*var(--w)) calc(50*var(--w))}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:calc(46*var(--w));border-top:2px solid var(--ink)}
+.fact{padding:26px 24px 30px 0;border-bottom:1px solid var(--line)}
+.fact:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.fact .k{font:400 clamp(40px,4.2vw,64px)/1 var(--disp)}
+.fact h3{font:700 15px/1.3 var(--ui);margin:12px 0 6px}
+.fact p{font-size:14.5px;color:#4A4236;margin-bottom:10px}
+.src{font:400 11.5px/1.45 var(--mono);color:var(--mute)}
+.src a{text-decoration:underline;text-underline-offset:2px}
+.road{margin-top:calc(80*var(--w))}
+.road .row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.road .it{border-radius:18px;padding:20px;background:var(--cream2);min-height:150px;display:flex;flex-direction:column;gap:8px}
+.road .it b{font:400 22px/1 var(--disp);text-transform:uppercase}
+.road .it span{font-size:14px;color:#4A4236}
+.road .it em{margin-top:auto;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--mute)}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:calc(60*var(--w));margin-top:calc(90*var(--w))}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:700 18px/1.3 var(--ui)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);position:relative;transition:transform .4s var(--ease)}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i{transform:rotate(45deg)}
+details .a{padding:0 0 22px;max-width:40rem;color:#3F382E}
+
+/* ---------- ORDER ---------- */
+#order{background:var(--flav);padding:calc(110*var(--w)) calc(50*var(--w))}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:calc(70*var(--w));align-items:start}
+.og .lead{margin-top:20px;max-width:30rem;font-size:16px}
+.req{margin-top:26px;display:grid;gap:8px;max-width:30rem}
+.req .ri{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.4);font:500 14px var(--ui)}
+.req .ri button{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:underline}
+.req .empty{font:400 14px var(--ui);opacity:.8}
+form{display:grid;gap:14px;background:var(--cream);border-radius:26px;padding:clamp(22px,3vw,40px)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:7px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+input,select,textarea{font:400 16px/1.4 var(--ui);color:var(--ink);background:#fff;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:14px 16px;min-height:52px;width:100%;text-transform:none;letter-spacing:0}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;font:500 14px var(--ui);color:var(--ink);text-transform:none;letter-spacing:0}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--ink)}
+.err{box-shadow:inset 0 0 0 2px #B4401A!important}
+.sbtn{justify-self:start;height:52px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--cream);font:700 15px var(--ui)}
+.thanks{display:none;padding:26px 0}
+.thanks h3{font:400 40px/1 var(--disp);text-transform:uppercase;margin-bottom:10px}
+form.sent .fields{display:none}form.sent .thanks{display:block}
+.fields{display:grid;gap:14px}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--dark);color:#D8CFBF;padding:calc(90*var(--w)) calc(50*var(--w)) 30px}
+.ft{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.ft h4{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8E8473;margin-bottom:14px}
+.ft ul{list-style:none;display:grid;gap:8px;font-size:14px}
+.ft a:hover{color:#fff}
+.ft p{font-size:14.5px;color:#B8AE9C;max-width:26rem}
+.flogo{display:flex;justify-content:center;margin-top:calc(70*var(--w))}
+.flogo svg{width:min(52vw,600px);height:auto;fill:#EFE7D8}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(216,207,191,.14);font:400 12px var(--mono);color:#8E8473}
+
+/* ---------- PHONE ---------- */
+@media (max-width:819px){
+  :root{--w:calc(100vw/430)}
+  .nav{height:62px;padding:0 14px}
+  .brand .m{height:32px}.brand .w{height:18px;margin-top:4px}
+  .pill{position:fixed;left:50%;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(255,255,255,.6)!important;box-shadow:0 8px 24px rgba(0,0,0,.12),inset 0 0 0 1px rgba(28,23,18,.1)!important;color:var(--ink)}
+  .pill a{font-size:13px;padding:11px 12px}
+  .pill a.xs{display:none}
+  .pill .hl{background:#fff!important}
+  .boxchip .t,.cta .l{display:none}
+  .cta .s{display:inline}
+  .cta{padding:0 14px;font-size:13px}
+  #title{top:auto;bottom:calc(128px + env(safe-area-inset-bottom));font-size:clamp(40px,12.5vw,64px)}
+  #sub{top:auto;bottom:calc(104px + env(safe-area-inset-bottom));font-size:11px}
+  #count{right:14px;top:74px;font-size:56px}
+  #auto{right:16px;top:138px}
+  #next{top:auto;bottom:calc(200px + env(safe-area-inset-bottom) + 6vw);transform:translate(-50%,0)}
+  #next:hover{transform:translate(-50%,0) scale(1.08)}
+  #next:active{transform:translate(-50%,0) scale(.94)}
+  .rings{top:40%;width:1500px;height:1500px;background:repeating-radial-gradient(circle,rgba(255,255,255,.16) 0,rgba(255,255,255,.03) 30px,rgba(255,255,255,.16) 60px)}
+  .frame{width:390px;height:780px}
+  .inNum{left:0;top:230px;width:390px;font-size:210px}
+  #inBar{left:85px;top:218px;width:220px;height:339px}
+  .inHead{left:18px;top:84px;width:360px;font-size:40px}
+  .inIcons{left:50%;top:auto;bottom:112px;transform:translateX(-50%);grid-template-columns:repeat(4,52px)}
+  .inIcons button{width:52px;height:52px}
+  .inCap{left:20px;right:20px;width:auto;top:auto;bottom:62px;text-align:center;font-size:11.5px}
+  .inSrc{display:none}
+  .big{font-size:min(58px,14.5vw)}
+  .rcap{position:static;width:auto;font-size:13.5px;margin-top:16px}
+  #range{padding:90px 0 70px}
+  .rhead,.rnote{padding:0 18px}
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 18px 18px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 68vw;max-width:300px;height:min(118vw,470px);border-radius:18px;scroll-snap-align:center}
+  .card .nm{top:22px;font-size:26px}
+  .card .pk{top:70px;width:46%;margin-left:-23%}
+  .card .usp{left:16px;right:66px;bottom:18px;font-size:13px}
+  .card .usp b{font-size:10.5px}
+  .card .add{width:44px;height:44px;right:14px;bottom:14px}
+  .kname{top:110px;font-size:96px}
+  .kcap{left:20px;right:20px;width:auto;bottom:96px}
+  .kcap h3{font-size:40px}
+  .kcap p{font-size:14px}
+  .kdots{right:14px}
+  .khint{display:none}
+  .kglow{width:700px;height:700px}
+  #recipes,#facts,#order{padding:84px 18px}
+  .rpane.on{grid-template-columns:1fr}
+  .rcols,.f2{grid-template-columns:1fr}
+  #box{padding:90px 18px 110px}
+  .bgrid{grid-template-columns:1fr}
+  .bhead{font-size:min(44px,12vw)}
+  .three{width:52px;height:50px;border-radius:12px}
+  .glow{max-width:380px;order:-1}
+  .thumbs{gap:8px;margin-top:26px}
+  .th span{font-size:9px}
+  #buy{width:100%;justify-content:center}
+  .fgrid{grid-template-columns:1fr}
+  .fact:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .road .row{grid-template-columns:1fr 1fr}
+  .faq,.og{grid-template-columns:1fr}
+  footer{padding:70px 18px 100px}
+  .ft{grid-template-columns:1fr}
+  .secHead p{font-size:13.5px}
+}
+@media (max-width:359px){.brand .w{display:none}.pill a{padding:11px 9px;font-size:12px}.th span{font-size:8px}.bhead{font-size:38px}}
+@media (min-width:820px) and (max-height:560px){#count{right:24px;top:72px;font-size:52px}#auto{right:26px;top:auto;bottom:18px}.kcap{left:24px;bottom:22px;width:300px}.kcap h3{font-size:34px;margin:6px 0 6px}.kcap p{font-size:13px}.kcap a{margin-top:8px;padding:9px 14px;font-size:13px}.khint{display:none}.nav{height:64px}}
+@media (min-width:820px) and (max-width:1100px){.pill a.xs{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .ln>span,.rcap,.card{transform:none!important;opacity:1!important;translate:none!important}
+  .stamp{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><path id="lm" fill-rule="evenodd" d="M1104.0 1291.4C1112.6 1286.7 1138.4 1258.8 1158.5 1232.5C1211.9 1162.5 1256.5 1078.5 1279.1 1005.0C1303.0 927.4 1314.0 846.1 1310.1 775.5C1302.7 641.8 1259.9 517.7 1179.1 395.5C1160.6 367.4 1151.4 355.5 1124.3 324.3C1107.1 304.4 1102.2 301.0 1091.5 301.0C1081.3 301.0 1077.5 303.7 1059.3 323.7C1012.0 375.8 971.0 440.2 935.0 519.0C901.4 592.7 879.0 682.2 874.0 763.0C871.9 796.1 872.9 849.7 876.0 873.0C876.5 877.1 877.7 885.9 878.6 892.5C888.0 964.5 913.1 1044.5 946.2 1108.0C974.7 1162.6 999.8 1201.7 1031.8 1241.5C1065.6 1283.3 1079.9 1295.8 1093.2 1294.7C1096.8 1294.4 1100.7 1293.2 1104.0 1291.4ZM1090.6 1229.1C1089.8 1227.8 1088.2 1211.1 1087.5 1196.5C1087.2 1189.3 1086.3 1171.3 1085.5 1156.5C1083.1 1112.9 1081.0 1057.4 1078.6 975.0C1077.7 947.2 1076.8 920.7 1076.5 916.0C1075.8 904.8 1075.8 712.7 1076.5 698.5C1076.8 692.5 1077.7 661.2 1078.5 629.0C1080.0 570.7 1081.2 534.3 1083.0 494.5C1083.5 482.9 1084.4 463.4 1085.0 451.0C1086.7 412.4 1089.7 367.0 1090.7 364.4C1091.7 361.7 1092.7 363.0 1093.4 367.8C1094.3 375.0 1096.8 415.7 1098.0 443.0C1098.5 456.5 1099.9 488.6 1101.0 514.5C1106.2 637.3 1108.6 776.6 1107.1 865.0C1105.1 980.2 1101.1 1103.0 1097.0 1172.5C1094.7 1212.8 1093.9 1224.6 1093.3 1227.2C1092.8 1230.0 1091.6 1230.8 1090.6 1229.1Z"/><path id="lw" fill-rule="evenodd" d="M952.5 1789.9C984.0 1774.1 1007.0 1739.4 1016.5 1693.4C1019.4 1679.1 1020.2 1667.1 1020.9 1626.0L1021.5 1584.5L1023.9 1584.2C1025.7 1583.9 1027.8 1585.3 1032.4 1589.8C1058.8 1615.7 1095.3 1625.9 1135.0 1618.4C1141.0 1617.3 1157.4 1617.0 1219.0 1617.0C1303.3 1617.0 1303.2 1617.0 1315.8 1610.8C1327.8 1604.9 1337.3 1593.1 1341.6 1578.5C1343.3 1573.0 1343.4 1565.2 1343.7 1477.3C1344.0 1410.5 1343.8 1381.4 1343.0 1380.0C1341.5 1377.3 1340.0 1377.4 1329.0 1381.6C1314.7 1386.9 1287.8 1396.7 1285.3 1397.4C1279.5 1399.2 1280.3 1402.9 1286.5 1403.0C1290.8 1403.0 1297.0 1406.9 1300.2 1411.5C1304.5 1417.6 1305.0 1425.7 1305.0 1499.0C1305.0 1568.4 1304.6 1575.3 1300.2 1585.4C1296.4 1593.8 1288.5 1600.7 1278.0 1604.6C1274.0 1606.1 1268.0 1606.2 1223.6 1606.1C1196.1 1606.0 1173.3 1605.7 1172.8 1605.4C1171.0 1604.3 1172.3 1602.8 1178.8 1598.6C1213.9 1575.9 1233.4 1538.4 1233.3 1493.5C1233.3 1459.2 1221.9 1430.5 1199.4 1408.4C1188.7 1397.8 1169.3 1386.5 1154.5 1382.2C1122.2 1372.8 1081.4 1374.3 1050.8 1386.1C1041.6 1389.7 1024.5 1399.8 1017.1 1406.0C1006.0 1415.4 995.3 1431.1 989.4 1446.7C982.8 1464.1 982.8 1464.1 982.1 1536.6C981.6 1591.3 981.3 1603.0 980.1 1604.4C978.8 1605.9 975.9 1606.1 949.1 1605.8C919.5 1605.5 919.4 1605.5 914.5 1602.9C908.6 1599.9 903.7 1593.9 901.3 1586.7C899.8 1582.0 899.6 1574.4 899.4 1511.1C899.1 1434.0 898.9 1431.9 893.0 1417.8C883.2 1394.4 860.3 1380.3 826.5 1376.9C794.9 1373.7 758.2 1379.7 733.5 1392.0C725.1 1396.2 722.2 1398.2 721.1 1400.4C719.2 1404.4 720.5 1439.9 722.6 1440.7C724.5 1441.4 726.7 1439.5 727.4 1436.4C727.8 1435.1 730.0 1430.8 732.3 1426.9C746.9 1402.5 769.9 1391.0 804.2 1391.0C833.7 1391.0 853.4 1406.2 858.4 1432.9C860.3 1442.6 860.4 1450.4 858.9 1454.8C857.4 1459.1 847.2 1463.0 820.5 1469.5C790.9 1476.7 757.8 1487.2 744.4 1493.6C720.2 1505.1 702.7 1524.5 698.5 1544.5C688.4 1592.6 727.2 1627.0 784.2 1620.5C810.6 1617.5 828.9 1608.8 848.2 1590.2C858.3 1580.4 859.7 1580.2 861.7 1587.9C865.9 1604.6 876.4 1614.3 894.7 1618.4C903.7 1620.4 910.5 1620.4 920.9 1618.5C931.6 1616.4 978.1 1616.7 980.2 1618.8C983.3 1621.9 981.9 1701.0 978.4 1722.0C974.2 1747.2 962.8 1771.0 948.1 1785.5C938.5 1794.9 939.8 1796.3 952.5 1789.9ZM1644.5 1619.5C1665.5 1615.5 1682.6 1606.2 1700.3 1589.2C1710.2 1579.7 1711.2 1579.6 1713.1 1588.0C1717.5 1607.7 1732.6 1619.0 1754.5 1619.2C1768.1 1619.3 1788.0 1613.2 1788.0 1609.0C1788.0 1607.4 1787.0 1607.2 1779.2 1607.3C1769.6 1607.4 1766.1 1606.2 1760.2 1600.7C1752.4 1593.2 1750.8 1581.2 1751.6 1534.0C1752.3 1489.2 1750.8 1434.8 1748.5 1426.5C1742.3 1403.8 1723.8 1386.8 1698.4 1380.5C1665.2 1372.3 1625.0 1376.1 1590.3 1390.7C1571.6 1398.5 1573.0 1396.2 1573.0 1419.8C1573.0 1446.3 1574.4 1448.0 1582.5 1431.4C1592.2 1411.5 1610.5 1397.6 1633.5 1392.9C1666.7 1386.0 1695.3 1395.5 1705.9 1417.1C1711.0 1427.5 1713.7 1447.9 1710.9 1455.8C1709.5 1459.9 1702.6 1462.4 1666.0 1471.9C1605.4 1487.6 1585.2 1496.1 1568.2 1513.1C1548.3 1533.1 1542.9 1561.9 1554.7 1586.0C1567.9 1613.3 1605.1 1627.1 1644.5 1619.5ZM669.3 1616.1C676.9 1615.1 675.8 1613.3 666.0 1610.6C660.0 1608.9 651.1 1603.5 643.7 1597.0C638.6 1592.5 607.8 1557.6 586.0 1531.5C574.4 1517.7 560.8 1501.7 542.1 1480.0C534.9 1471.6 533.7 1469.5 534.9 1467.2C535.5 1466.1 542.8 1459.6 551.2 1452.9C559.5 1446.1 571.1 1436.5 576.8 1431.5C607.2 1405.4 621.8 1395.4 638.3 1389.5C643.3 1387.7 647.6 1385.8 647.8 1385.2C648.3 1383.5 628.1 1382.7 601.1 1383.5C587.0 1383.9 575.1 1384.5 574.7 1384.9C574.3 1385.4 575.2 1386.2 576.7 1386.9C581.0 1388.7 584.7 1392.5 586.0 1396.5C587.8 1401.9 585.9 1406.1 577.6 1414.3C569.3 1422.7 537.4 1451.3 524.5 1462.0C519.5 1466.1 508.8 1475.2 500.6 1482.3C490.0 1491.5 485.2 1495.0 483.6 1494.8L481.5 1494.5L481.0 1380.0L480.5 1265.5L478.2 1265.2C477.0 1265.0 471.4 1266.8 465.7 1269.1C460.1 1271.4 447.4 1276.1 437.5 1279.5C418.0 1286.3 415.2 1288.3 423.4 1289.5C430.2 1290.6 436.3 1294.9 439.1 1300.6C441.4 1305.4 441.5 1306.2 442.2 1343.5C442.6 1364.4 442.8 1428.8 442.7 1486.5L442.5 1591.5L440.2 1597.3C437.0 1605.2 434.1 1608.2 426.9 1611.4C423.0 1613.2 421.1 1614.5 421.8 1615.2C423.3 1616.7 501.7 1616.7 503.2 1615.2C504.1 1614.3 503.4 1613.7 500.4 1612.5C489.0 1608.1 485.0 1603.9 482.5 1594.3C481.2 1589.2 481.0 1582.2 481.2 1550.7L481.5 1513.1L484.5 1510.0C489.7 1504.5 502.0 1495.0 504.0 1495.0C506.2 1495.0 518.3 1508.5 546.2 1542.0C556.9 1554.9 570.8 1571.6 576.9 1579.0C600.8 1607.7 602.5 1609.2 616.5 1613.6C628.7 1617.5 651.2 1618.6 669.3 1616.1ZM1497.0 1614.6C1497.0 1613.9 1494.4 1612.3 1491.0 1611.1C1484.4 1608.7 1478.9 1603.3 1476.8 1597.1C1475.8 1594.3 1475.4 1555.9 1475.0 1429.5C1474.7 1339.3 1474.4 1265.4 1474.2 1265.2C1473.5 1264.4 1469.6 1265.3 1463.9 1267.6C1448.5 1273.7 1421.1 1283.9 1417.2 1285.0C1411.3 1286.5 1411.8 1289.1 1418.0 1290.2C1424.4 1291.3 1430.0 1295.6 1433.0 1301.5L1435.5 1306.5L1435.5 1449.0C1435.5 1584.8 1435.4 1591.7 1433.7 1596.8C1431.1 1604.1 1427.6 1607.9 1420.2 1611.2C1416.8 1612.8 1414.2 1614.5 1414.5 1615.0C1415.6 1616.7 1497.0 1616.3 1497.0 1614.6ZM1083.5 1604.0C1067.8 1600.5 1056.7 1593.9 1042.4 1579.6C1033.3 1570.4 1025.0 1558.5 1022.3 1550.8C1020.3 1544.9 1019.5 1513.6 1020.9 1490.0C1023.1 1451.3 1030.1 1432.0 1048.5 1413.5C1070.6 1391.3 1101.9 1385.1 1131.8 1397.0C1156.6 1407.0 1177.2 1432.4 1184.6 1462.2C1194.8 1503.4 1188.4 1548.3 1168.6 1574.7C1152.4 1596.2 1132.0 1606.1 1104.1 1605.9C1095.8 1605.9 1088.8 1605.2 1083.5 1604.0ZM777.7 1600.4C752.3 1594.8 738.0 1577.7 738.0 1553.1C738.0 1521.3 757.8 1501.1 804.0 1485.7C822.0 1479.7 855.5 1469.0 856.3 1469.0C856.6 1469.0 857.6 1469.7 858.4 1470.6C860.7 1472.9 860.8 1556.1 858.5 1561.6C847.8 1587.2 806.8 1606.9 777.7 1600.4ZM1632.5 1600.9C1606.0 1597.1 1590.0 1579.1 1590.0 1553.1C1590.0 1534.6 1596.8 1520.6 1612.3 1507.3C1618.3 1502.2 1637.0 1492.8 1651.5 1487.6C1664.1 1483.1 1705.4 1471.0 1708.1 1471.0C1711.8 1471.0 1712.1 1474.7 1711.8 1518.4L1711.5 1560.5L1708.6 1565.7C1701.7 1578.1 1683.9 1591.6 1667.2 1597.0C1659.9 1599.4 1641.9 1602.5 1639.0 1601.9C1638.7 1601.8 1635.8 1601.4 1632.5 1600.9ZM1330.1 1333.8C1343.1 1329.9 1350.6 1313.1 1345.0 1300.2C1340.8 1290.5 1330.9 1284.3 1320.8 1285.2C1299.5 1286.9 1289.9 1311.4 1304.4 1326.8C1311.1 1334.0 1320.8 1336.6 1330.1 1333.8Z"/></defs>
+</svg>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div id="intro" role="presentation">
+  <div class="stamp" id="stamp">
+    <svg class="m" viewBox="864 293 454 1009" aria-hidden="true"><use href="#lm"/></svg>
+    <svg class="w" viewBox="411 1257 1384 544" aria-hidden="true"><use href="#lw"/></svg>
+    <p>Kala Namak rice · five ways</p>
+  </div>
+  <button id="skipIntro">Skip intro</button>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#variants" aria-label="Kapila home"><svg class="m" viewBox="864 293 454 1009" aria-hidden="true"><use href="#lm"/></svg><svg class="w" viewBox="411 1257 1384 544" aria-hidden="true"><use href="#lw"/></svg></a>
+  <nav class="pill" id="pill" aria-label="Sections"><span class="hl" id="hl"></span>
+    <a href="#variants" data-s="variants">Variants</a><a href="#inside" data-s="inside" class="xs">Inside</a><a href="#range" data-s="range">Range</a><a href="#kitchen" data-s="kitchen">Kitchen</a><a href="#box" data-s="box">Trial box</a><a href="#facts" data-s="facts" class="xs">Facts</a>
+  </nav>
+  <div class="right">
+    <a class="boxchip" href="#order" id="boxchip" aria-label="Your sample request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="t">Request</span><span class="badge" id="badge">0</span></a>
+    <a class="cta" href="#order"><span class="l">Request a sample</span><span class="s">Sample</span></a>
+  </div>
+</header>
+
+<main id="main">
+<!-- 1. HERO -->
+<section id="variants" aria-roledescription="carousel" aria-label="Kapila Kala Namak rice variants">
+  <div class="reveal" id="reveal"></div>
+  <div class="rings" id="rings"></div>
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <img class="heroFallback" src="p-classic.webp" alt="Kapila Classic Kala Namak rice pack" id="heroFallback" width="720" height="1110">
+  <div class="arc" id="arc" aria-hidden="true"></div>
+  <h1 class="sr">Kapila Kala Namak rice in five variants: Classic, Royal, Brown, Organic and Instant</h1>
+  <p id="title" class="disp" aria-live="polite"></p>
+  <p id="sub"></p>
+  <div id="count">01</div>
+  <button id="next" aria-label="Next variant"><svg viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5"/></svg></button>
+  <button id="auto" aria-pressed="true" aria-label="Autoplay"><i><svg class="pa" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg><svg class="pl" viewBox="0 0 10 10"><path d="M2.5 1.2l6 3.8-6 3.8z"/></svg></i>Autoplay</button>
+</section>
+
+<!-- 2. INSIDE -->
+<section id="inside" aria-label="What makes Kala Namak different">
+  <div class="inDark" id="inDark"></div>
+  <div class="pinB"><div class="frame" id="frameB"><div class="inNum" id="inNum">01</div><div id="inBar"></div></div></div>
+  <div class="pinF"><div class="frame" id="frameF">
+    <h2 class="inHead disp" id="inHead"></h2>
+    <div class="inIcons" id="inIcons">
+      <button aria-label="Step 1: where it grows" data-st="0"><svg viewBox="0 0 26 26"><path d="M13 23s-7-6.4-7-12a7 7 0 0114 0c0 5.6-7 12-7 12z"/><circle cx="13" cy="11" r="2.5"/></svg></button>
+      <button aria-label="Step 2: how it cooks" data-st="1"><svg viewBox="0 0 26 26"><path d="M5 12h16a8 8 0 01-16 0zM9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg></button>
+      <button aria-label="Step 3: the comeback" data-st="2"><svg viewBox="0 0 26 26"><path d="M4 20l6-7 4 4 8-10M16 7h6v6"/></svg></button>
+      <button aria-label="Step 4: your variant" data-st="3"><svg viewBox="0 0 26 26"><path d="M13 3C18 7 19 18 13 23 7 18 8 7 13 3zM13 8v11"/></svg></button>
+    </div>
+    <p class="inCap" id="inCap"></p>
+    <p class="inSrc" id="inSrc"></p>
+  </div><div class="frame" id="frameS"><div class="storm" id="storm"></div></div></div>
+</section>
+
+<!-- 3. RANGE -->
+<section id="range" aria-labelledby="rangeH">
+  <div class="rhead io">
+    <h2 class="disp big" id="rangeH"><span class="ln"><span>Five ways</span></span><span class="ln"><span>to eat it</span></span></h2>
+    <p class="rcap">Same grain from the same eleven districts. Polished, hand-sorted, unpolished, organic or precooked. Pick the one that fits your kitchen.</p>
+  </div>
+  <div class="cards io" id="cards"></div>
+  <p class="rnote">Variant concepts for a student project. No prices yet. Organic would need certification before launch.</p>
+</section>
+
+<!-- 4. KITCHEN BALLET -->
+<section id="kitchen" aria-label="What you can cook with it">
+  <div class="pinB" id="kpin">
+    <div class="frame" id="frameK">
+      <div class="kglow"></div>
+      <div class="kname" id="kname" aria-hidden="true">Kheer</div>
+      <div id="kstage"></div>
+    </div>
+    <div class="kcap" id="kcap"><span class="st" id="kst">01 / 03 · Festive</span><h3 id="kh">Kheer</h3><p id="kp"></p><a href="#recipes" id="kgo">Full recipe ↓</a></div>
+    <div class="kdots" id="kdots"><i class="on"></i><i></i><i></i></div>
+    <div class="khint">Keep scrolling</div>
+  </div>
+</section>
+
+<!-- 5. RECIPES -->
+<section id="recipes" aria-labelledby="recH">
+  <div class="secHead io"><h2 class="disp big" id="recH"><span class="ln"><span>Three dishes</span></span><span class="ln"><span>to start with</span></span></h2><p class="rup">Kala Namak cooks softer than basmati, so start with a little less water. Quantities are a starting point.</p></div>
+  <div class="tabs" role="tablist" aria-label="Recipes" id="rtabs"></div>
+  <div id="rpanes"></div>
+</section>
+
+<!-- 6. BOX -->
+<section id="box" aria-labelledby="boxH">
+  <div class="bgrid">
+    <div class="io">
+      <h2 class="disp bhead" id="boxH"><span class="ln"><span>Build your</span></span><span class="ln"><span><b class="three">3</b> pack</span></span><span class="ln"><span>trial box</span></span></h2>
+      <p class="bcopy">Not sure which variant suits you? Pick any three and we'll send small sample packs so you can cook them side by side.</p>
+      <div class="thumbs" id="thumbs"></div>
+      <button id="buy" disabled>Pick 3 more</button>
+    </div>
+    <div class="glow" id="glow" style="--g:rgba(205,181,140,.7)">
+      <div class="slot" style="left:50%;top:34%" data-k="0"></div>
+      <div class="slot" style="left:30%;top:63%" data-k="1"></div>
+      <div class="slot" style="left:70%;top:63%" data-k="2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FACTS -->
+<section id="facts" aria-labelledby="factsH">
+  <div class="secHead io"><h2 class="disp big" id="factsH"><span class="ln"><span>Know the</span></span><span class="ln"><span>grain</span></span></h2><p class="rup">Every number here links to where it came from.</p></div>
+  <div class="fgrid">
+    <div class="fact"><div class="k">2012</div><h3>Protected by a GI tag</h3><p>Only rice grown in the designated districts of eastern Uttar Pradesh can be sold as Kala Namak.</p><p class="src">Source: <a href="https://en.wikipedia.org/wiki/Kalanamak_rice" target="_blank" rel="noopener">Wikipedia</a></p></div>
+    <div class="fact"><div class="k">11</div><h3>Districts, one belt</h3><p>Siddharthnagar and ten neighbouring Terai districts across the Gorakhpur, Basti and Devipatan divisions.</p><p class="src">Source: <a href="https://news.irri.org/2021/05" target="_blank" rel="noopener">IRRI</a></p></div>
+    <div class="fact"><div class="k">2.2–2.7×</div><h3>Grains grow when cooked</h3><p>Kala Namak elongates more than basmati (1.8 to 2.0 times) on cooking.</p><p class="src">Source: <a href="https://www.downtoearth.org.in/coverage/kalanamak-10106" target="_blank" rel="noopener">Down To Earth</a></p></div>
+    <div class="fact"><div class="k">~20%</div><h3>Amylose keeps it soft</h3><p>Lower amylose than basmati (24% or more) gives a softer, fluffier cooked grain.</p><p class="src">Source: <a href="https://en.wikipedia.org/wiki/Kalanamak_rice" target="_blank" rel="noopener">Wikipedia</a></p></div>
+    <div class="fact"><div class="k">18,000 ha</div><h3>Back from the edge</h3><p>Under 0.5% of Siddharthnagar's rice area in 2002; about 18,000 hectares in the district by 2025.</p><p class="src">Sources: <a href="https://siddharthnagar.nic.in/?p=29440" target="_blank" rel="noopener">Siddharthnagar district</a>, <a href="https://www.millenniumpost.in/nation/odop-puts-siddharthnagar-on-the-global-map-kalanamak-rice-cultivation-expands-to-18000-hectares-645913" target="_blank" rel="noopener">Millennium Post</a></p></div>
+    <div class="fact"><div class="k">6</div><h3>Notified varieties</h3><p>KN3, Bauna Kalanamak 101 and 102, Kalanamak Kiran, Pusa Narendra Kalanamak 1 and Pusa CRD Kalanamak 2 are farm varieties. Classic, Royal and the rest are our product variants.</p><p class="src">Source: <a href="https://jsure.org.in/journal/index.php/jas/article/view/502" target="_blank" rel="noopener">Journal of AgriSearch</a>; PIB</p></div>
+  </div>
+
+  <div class="road">
+    <h3 class="disp" style="font-size:clamp(30px,3vw,44px)">From the same grain, later</h3>
+    <div class="row">
+      <div class="it"><b>Rice flour</b><span>For rotis, batters and gluten-free baking.</span><em>Planned</em></div>
+      <div class="it"><b>Poha</b><span>Flattened Kala Namak for quick breakfasts.</span><em>Planned</em></div>
+      <div class="it"><b>Puffed rice</b><span>Light, crisp snacking with the same aroma.</span><em>Planned</em></div>
+      <div class="it"><b>Kheer mix</b><span>Rice, cardamom and saffron, measured out.</span><em>Planned</em></div>
+      <div class="it"><b>Pulao mix</b><span>Rice with a sachet of whole spices.</span><em>Planned</em></div>
+    </div>
+  </div>
+
+  <div class="faq">
+    <h3 class="disp" style="font-size:clamp(30px,3vw,44px)">Questions</h3>
+    <div>
+      <details><summary>Is Kala Namak a type of basmati?<i></i></summary><div class="a">No. It is a separate, non-basmati aromatic rice. Grains are medium-slender rather than extra long, and cook softer because of lower amylose.</div></details>
+      <details><summary>Why "black salt" if the rice is white?<i></i></summary><div class="a">The name describes the husk, which is near-black. Once milled, the grain is white. Our Brown variant keeps the reddish bran layer on.</div></details>
+      <details><summary>What is the difference between the variants?<i></i></summary><div class="a">All five use Kala Namak from the GI districts. Classic is polished for everyday cooking. Royal is hand-sorted for whole, uniform grains. Brown is unpolished. Organic is grown without synthetic inputs (certification needed before launch). Instant is cooked and packed to heat and eat.</div></details>
+      <details><summary>Is it good for people with diabetes?<i></i></summary><div class="a">The Siddharthnagar district administration reports a glycemic index of 49 to 52. Portion size and the rest of the meal matter too. Please ask your doctor before changing your diet.</div></details>
+      <details><summary>Can I buy it today?<i></i></summary><div class="a">Kapila is a concept for a Digital Marketing project, so there is nothing to buy yet. You can still request a sample below to tell us which variants interest you.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ORDER -->
+<section id="order" aria-labelledby="ordH">
+  <div class="og">
+    <div class="io">
+      <h2 class="disp big" id="ordH"><span class="ln"><span>Request</span></span><span class="ln"><span>a sample</span></span></h2>
+      <p class="lead">Tell us where you are and which variants interest you. Anything you added from the range or the trial box shows up here.</p>
+      <div class="req" id="req"></div>
+    </div>
+    <form id="form" novalidate data-endpoint="https://formsubmit.co/ajax/dvk918@gmail.com">
+      <input type="hidden" name="_subject" value="New Kapila sample request">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="fields">
+        <div class="f2"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+        <div class="f2"><label>City<input name="city" autocomplete="address-level2"></label><label>Most interested in<select name="variant" id="vSel"></select></label></div>
+        <label>Message<textarea name="message" placeholder="Anything we should know?"></textarea></label>
+        <input type="hidden" name="request" id="reqField">
+        <label class="chk"><input type="checkbox" name="recipes" checked>Send me recipes now and then</label>
+        <button class="sbtn" type="submit">Send request</button>
+      </div>
+      <div class="thanks" role="status" aria-live="polite"><h3>Thank you.</h3><p>Your request is in. We will be in touch soon.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ft">
+    <div><h4>About this site</h4><p>Kapila is a concept brand made for an academic Digital Marketing project. It is not a registered company and does not sell rice. Pack and food images were generated with AI for the concept.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#variants">Variants</a></li><li><a href="#inside">Inside the grain</a></li><li><a href="#range">Range</a></li><li><a href="#kitchen">Kitchen</a></li><li><a href="#box">Trial box</a></li><li><a href="#facts">Facts and FAQ</a></li></ul></div>
+    <div><h4>Sources</h4><ul>
+      <li><a href="https://en.wikipedia.org/wiki/Kalanamak_rice" target="_blank" rel="noopener">Wikipedia: Kalanamak rice</a></li>
+      <li><a href="https://siddharthnagar.nic.in/?p=29440" target="_blank" rel="noopener">Siddharthnagar district: Kalanamak (ODOP)</a></li>
+      <li><a href="https://www.downtoearth.org.in/coverage/kalanamak-10106" target="_blank" rel="noopener">Down To Earth: Kalanamak</a></li>
+      <li><a href="https://jsure.org.in/journal/index.php/jas/article/view/502" target="_blank" rel="noopener">Journal of AgriSearch: Bauna Kalanamak</a></li>
+      <li><a href="https://news.irri.org/2021/05" target="_blank" rel="noopener">IRRI: Kalanamak and ODOP</a></li>
+    </ul></div>
+  </div>
+  <div class="flogo" aria-hidden="true"><svg viewBox="409 291 1388 1512"><use href="#lm"/><use href="#lw"/></svg></div>
+  <div class="fb"><span>© 2026 Kapila, a student concept</span><span style="font-family:var(--deva);letter-spacing:0;text-transform:none">कपिला · काला नमक चावल</span><a href="#variants">Back to top ↑</a></div>
+</footer>
+
+<script type="module" src="app.js"></script>
+<script type="application/json" id="lpaths">{"mark": "M1104.0 1291.4C1112.6 1286.7 1138.4 1258.8 1158.5 1232.5C1211.9 1162.5 1256.5 1078.5 1279.1 1005.0C1303.0 927.4 1314.0 846.1 1310.1 775.5C1302.7 641.8 1259.9 517.7 1179.1 395.5C1160.6 367.4 1151.4 355.5 1124.3 324.3C1107.1 304.4 1102.2 301.0 1091.5 301.0C1081.3 301.0 1077.5 303.7 1059.3 323.7C1012.0 375.8 971.0 440.2 935.0 519.0C901.4 592.7 879.0 682.2 874.0 763.0C871.9 796.1 872.9 849.7 876.0 873.0C876.5 877.1 877.7 885.9 878.6 892.5C888.0 964.5 913.1 1044.5 946.2 1108.0C974.7 1162.6 999.8 1201.7 1031.8 1241.5C1065.6 1283.3 1079.9 1295.8 1093.2 1294.7C1096.8 1294.4 1100.7 1293.2 1104.0 1291.4ZM1090.6 1229.1C1089.8 1227.8 1088.2 1211.1 1087.5 1196.5C1087.2 1189.3 1086.3 1171.3 1085.5 1156.5C1083.1 1112.9 1081.0 1057.4 1078.6 975.0C1077.7 947.2 1076.8 920.7 1076.5 916.0C1075.8 904.8 1075.8 712.7 1076.5 698.5C1076.8 692.5 1077.7 661.2 1078.5 629.0C1080.0 570.7 1081.2 534.3 1083.0 494.5C1083.5 482.9 1084.4 463.4 1085.0 451.0C1086.7 412.4 1089.7 367.0 1090.7 364.4C1091.7 361.7 1092.7 363.0 1093.4 367.8C1094.3 375.0 1096.8 415.7 1098.0 443.0C1098.5 456.5 1099.9 488.6 1101.0 514.5C1106.2 637.3 1108.6 776.6 1107.1 865.0C1105.1 980.2 1101.1 1103.0 1097.0 1172.5C1094.7 1212.8 1093.9 1224.6 1093.3 1227.2C1092.8 1230.0 1091.6 1230.8 1090.6 1229.1Z", "word": "M952.5 1789.9C984.0 1774.1 1007.0 1739.4 1016.5 1693.4C1019.4 1679.1 1020.2 1667.1 1020.9 1626.0L1021.5 1584.5L1023.9 1584.2C1025.7 1583.9 1027.8 1585.3 1032.4 1589.8C1058.8 1615.7 1095.3 1625.9 1135.0 1618.4C1141.0 1617.3 1157.4 1617.0 1219.0 1617.0C1303.3 1617.0 1303.2 1617.0 1315.8 1610.8C1327.8 1604.9 1337.3 1593.1 1341.6 1578.5C1343.3 1573.0 1343.4 1565.2 1343.7 1477.3C1344.0 1410.5 1343.8 1381.4 1343.0 1380.0C1341.5 1377.3 1340.0 1377.4 1329.0 1381.6C1314.7 1386.9 1287.8 1396.7 1285.3 1397.4C1279.5 1399.2 1280.3 1402.9 1286.5 1403.0C1290.8 1403.0 1297.0 1406.9 1300.2 1411.5C1304.5 1417.6 1305.0 1425.7 1305.0 1499.0C1305.0 1568.4 1304.6 1575.3 1300.2 1585.4C1296.4 1593.8 1288.5 1600.7 1278.0 1604.6C1274.0 1606.1 1268.0 1606.2 1223.6 1606.1C1196.1 1606.0 1173.3 1605.7 1172.8 1605.4C1171.0 1604.3 1172.3 1602.8 1178.8 1598.6C1213.9 1575.9 1233.4 1538.4 1233.3 1493.5C1233.3 1459.2 1221.9 1430.5 1199.4 1408.4C1188.7 1397.8 1169.3 1386.5 1154.5 1382.2C1122.2 1372.8 1081.4 1374.3 1050.8 1386.1C1041.6 1389.7 1024.5 1399.8 1017.1 1406.0C1006.0 1415.4 995.3 1431.1 989.4 1446.7C982.8 1464.1 982.8 1464.1 982.1 1536.6C981.6 1591.3 981.3 1603.0 980.1 1604.4C978.8 1605.9 975.9 1606.1 949.1 1605.8C919.5 1605.5 919.4 1605.5 914.5 1602.9C908.6 1599.9 903.7 1593.9 901.3 1586.7C899.8 1582.0 899.6 1574.4 899.4 1511.1C899.1 1434.0 898.9 1431.9 893.0 1417.8C883.2 1394.4 860.3 1380.3 826.5 1376.9C794.9 1373.7 758.2 1379.7 733.5 1392.0C725.1 1396.2 722.2 1398.2 721.1 1400.4C719.2 1404.4 720.5 1439.9 722.6 1440.7C724.5 1441.4 726.7 1439.5 727.4 1436.4C727.8 1435.1 730.0 1430.8 732.3 1426.9C746.9 1402.5 769.9 1391.0 804.2 1391.0C833.7 1391.0 853.4 1406.2 858.4 1432.9C860.3 1442.6 860.4 1450.4 858.9 1454.8C857.4 1459.1 847.2 1463.0 820.5 1469.5C790.9 1476.7 757.8 1487.2 744.4 1493.6C720.2 1505.1 702.7 1524.5 698.5 1544.5C688.4 1592.6 727.2 1627.0 784.2 1620.5C810.6 1617.5 828.9 1608.8 848.2 1590.2C858.3 1580.4 859.7 1580.2 861.7 1587.9C865.9 1604.6 876.4 1614.3 894.7 1618.4C903.7 1620.4 910.5 1620.4 920.9 1618.5C931.6 1616.4 978.1 1616.7 980.2 1618.8C983.3 1621.9 981.9 1701.0 978.4 1722.0C974.2 1747.2 962.8 1771.0 948.1 1785.5C938.5 1794.9 939.8 1796.3 952.5 1789.9ZM1644.5 1619.5C1665.5 1615.5 1682.6 1606.2 1700.3 1589.2C1710.2 1579.7 1711.2 1579.6 1713.1 1588.0C1717.5 1607.7 1732.6 1619.0 1754.5 1619.2C1768.1 1619.3 1788.0 1613.2 1788.0 1609.0C1788.0 1607.4 1787.0 1607.2 1779.2 1607.3C1769.6 1607.4 1766.1 1606.2 1760.2 1600.7C1752.4 1593.2 1750.8 1581.2 1751.6 1534.0C1752.3 1489.2 1750.8 1434.8 1748.5 1426.5C1742.3 1403.8 1723.8 1386.8 1698.4 1380.5C1665.2 1372.3 1625.0 1376.1 1590.3 1390.7C1571.6 1398.5 1573.0 1396.2 1573.0 1419.8C1573.0 1446.3 1574.4 1448.0 1582.5 1431.4C1592.2 1411.5 1610.5 1397.6 1633.5 1392.9C1666.7 1386.0 1695.3 1395.5 1705.9 1417.1C1711.0 1427.5 1713.7 1447.9 1710.9 1455.8C1709.5 1459.9 1702.6 1462.4 1666.0 1471.9C1605.4 1487.6 1585.2 1496.1 1568.2 1513.1C1548.3 1533.1 1542.9 1561.9 1554.7 1586.0C1567.9 1613.3 1605.1 1627.1 1644.5 1619.5ZM669.3 1616.1C676.9 1615.1 675.8 1613.3 666.0 1610.6C660.0 1608.9 651.1 1603.5 643.7 1597.0C638.6 1592.5 607.8 1557.6 586.0 1531.5C574.4 1517.7 560.8 1501.7 542.1 1480.0C534.9 1471.6 533.7 1469.5 534.9 1467.2C535.5 1466.1 542.8 1459.6 551.2 1452.9C559.5 1446.1 571.1 1436.5 576.8 1431.5C607.2 1405.4 621.8 1395.4 638.3 1389.5C643.3 1387.7 647.6 1385.8 647.8 1385.2C648.3 1383.5 628.1 1382.7 601.1 1383.5C587.0 1383.9 575.1 1384.5 574.7 1384.9C574.3 1385.4 575.2 1386.2 576.7 1386.9C581.0 1388.7 584.7 1392.5 586.0 1396.5C587.8 1401.9 585.9 1406.1 577.6 1414.3C569.3 1422.7 537.4 1451.3 524.5 1462.0C519.5 1466.1 508.8 1475.2 500.6 1482.3C490.0 1491.5 485.2 1495.0 483.6 1494.8L481.5 1494.5L481.0 1380.0L480.5 1265.5L478.2 1265.2C477.0 1265.0 471.4 1266.8 465.7 1269.1C460.1 1271.4 447.4 1276.1 437.5 1279.5C418.0 1286.3 415.2 1288.3 423.4 1289.5C430.2 1290.6 436.3 1294.9 439.1 1300.6C441.4 1305.4 441.5 1306.2 442.2 1343.5C442.6 1364.4 442.8 1428.8 442.7 1486.5L442.5 1591.5L440.2 1597.3C437.0 1605.2 434.1 1608.2 426.9 1611.4C423.0 1613.2 421.1 1614.5 421.8 1615.2C423.3 1616.7 501.7 1616.7 503.2 1615.2C504.1 1614.3 503.4 1613.7 500.4 1612.5C489.0 1608.1 485.0 1603.9 482.5 1594.3C481.2 1589.2 481.0 1582.2 481.2 1550.7L481.5 1513.1L484.5 1510.0C489.7 1504.5 502.0 1495.0 504.0 1495.0C506.2 1495.0 518.3 1508.5 546.2 1542.0C556.9 1554.9 570.8 1571.6 576.9 1579.0C600.8 1607.7 602.5 1609.2 616.5 1613.6C628.7 1617.5 651.2 1618.6 669.3 1616.1ZM1497.0 1614.6C1497.0 1613.9 1494.4 1612.3 1491.0 1611.1C1484.4 1608.7 1478.9 1603.3 1476.8 1597.1C1475.8 1594.3 1475.4 1555.9 1475.0 1429.5C1474.7 1339.3 1474.4 1265.4 1474.2 1265.2C1473.5 1264.4 1469.6 1265.3 1463.9 1267.6C1448.5 1273.7 1421.1 1283.9 1417.2 1285.0C1411.3 1286.5 1411.8 1289.1 1418.0 1290.2C1424.4 1291.3 1430.0 1295.6 1433.0 1301.5L1435.5 1306.5L1435.5 1449.0C1435.5 1584.8 1435.4 1591.7 1433.7 1596.8C1431.1 1604.1 1427.6 1607.9 1420.2 1611.2C1416.8 1612.8 1414.2 1614.5 1414.5 1615.0C1415.6 1616.7 1497.0 1616.3 1497.0 1614.6ZM1083.5 1604.0C1067.8 1600.5 1056.7 1593.9 1042.4 1579.6C1033.3 1570.4 1025.0 1558.5 1022.3 1550.8C1020.3 1544.9 1019.5 1513.6 1020.9 1490.0C1023.1 1451.3 1030.1 1432.0 1048.5 1413.5C1070.6 1391.3 1101.9 1385.1 1131.8 1397.0C1156.6 1407.0 1177.2 1432.4 1184.6 1462.2C1194.8 1503.4 1188.4 1548.3 1168.6 1574.7C1152.4 1596.2 1132.0 1606.1 1104.1 1605.9C1095.8 1605.9 1088.8 1605.2 1083.5 1604.0ZM777.7 1600.4C752.3 1594.8 738.0 1577.7 738.0 1553.1C738.0 1521.3 757.8 1501.1 804.0 1485.7C822.0 1479.7 855.5 1469.0 856.3 1469.0C856.6 1469.0 857.6 1469.7 858.4 1470.6C860.7 1472.9 860.8 1556.1 858.5 1561.6C847.8 1587.2 806.8 1606.9 777.7 1600.4ZM1632.5 1600.9C1606.0 1597.1 1590.0 1579.1 1590.0 1553.1C1590.0 1534.6 1596.8 1520.6 1612.3 1507.3C1618.3 1502.2 1637.0 1492.8 1651.5 1487.6C1664.1 1483.1 1705.4 1471.0 1708.1 1471.0C1711.8 1471.0 1712.1 1474.7 1711.8 1518.4L1711.5 1560.5L1708.6 1565.7C1701.7 1578.1 1683.9 1591.6 1667.2 1597.0C1659.9 1599.4 1641.9 1602.5 1639.0 1601.9C1638.7 1601.8 1635.8 1601.4 1632.5 1600.9ZM1330.1 1333.8C1343.1 1329.9 1350.6 1313.1 1345.0 1300.2C1340.8 1290.5 1330.9 1284.3 1320.8 1285.2C1299.5 1286.9 1289.9 1311.4 1304.4 1326.8C1311.1 1334.0 1320.8 1336.6 1330.1 1333.8Z"}</script>
+</body>
+</html>
